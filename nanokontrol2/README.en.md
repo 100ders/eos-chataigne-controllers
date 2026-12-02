@@ -147,14 +147,30 @@ An S / M / R box can also hold any library function. A role that doesn't exist f
 ---
 
 ### Offline
-The configurator is a single HTML file with no dependencies: it works without Internet.
+The configurator works without Internet: handy at the lighting desk, on tour or on a computer cut off from the network.
 
+**Getting the offline version**
 1. Download the file: **⬇ Offline version** link at the top of the page, or `configurateur-nanokontrol2.html` in the [latest release](https://github.com/100ders/eos-chataigne-controllers/releases/latest).
-2. Double-click it (Chrome, Edge, Firefox or Safari).
+2. Copy it anywhere (desktop, USB stick, show folder).
+3. Double-click it: it opens in the browser (Chrome, Edge, Firefox or Safari), nothing to install.
 
-- Everything works, including the `.zip` export; only the help links (user guide, OSC dictionary) need Internet.
-- The offline version keeps its own profile, separate from the website's and tied to the file's location: after moving it, reopen your `.json` (**Settings → Profile → Open…**).
-- The local copy doesn't update itself: the version number is shown at the bottom of the page.
+**How it works**
+- **One file, everything included**: the page, its look, its code and the Chataigne project template are all in the same HTML file (about 170 KB). It loads nothing from the Internet: no font, library or external script. Fonts are the ones already installed on the computer.
+- **The `.zip` is built on the spot**: when you click **Download**, the browser itself assembles the Chataigne project, the knob script, the profile `.json` and the instructions. Nothing is sent to a server, online or offline.
+- **The profile is kept in the browser** (local storage), not in the HTML file. As a result:
+  - the website's profile and the offline version's profile are **separate**;
+  - depending on the browser, moving or renaming the file may start from an empty profile;
+  - some browsers (Safari in particular) may not keep the profile of a file opened locally.
+
+  The fix is the same in every case: **Settings → Profile → Save (.json)**, then **Open…** to get it back. The `.json` is also included in every `.zip`.
+- **What needs Internet**: only links to the outside (online user guide and Eos OSC dictionary, GitHub page, “Buy me a coffee”). The **⬇ Offline version** link is hidden in the local copy, since you already have it.
+- **Chataigne and Eos don't need Internet either**: they talk OSC over the local network (or on the same computer).
+
+**Updates**
+- The local copy **doesn't update itself**. The version number is shown at the bottom of the page: compare it with the website or the [latest release](https://github.com/100ders/eos-chataigne-controllers/releases/latest), and download the file again if needed.
+- Before replacing the file, save your profile as `.json` just in case.
+
+**What it isn't**: it isn't an installed app, and the website doesn't cache itself. Opening the website address with no network won't work: you need to have downloaded the file beforehand.
 
 ## Fader pages
 ⚠️ **PAGE FADERS + / −** send two messages: one changes the nano's fader page (`/eos/fader/1/page/±1`), the other the page displayed in Eos (`/eos/key/page_up` / `page_down`).

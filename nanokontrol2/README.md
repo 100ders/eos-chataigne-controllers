@@ -145,14 +145,30 @@ Une case S / M / R peut aussi recevoir n'importe quelle fonction de la biblioth�
 ---
 
 ### Hors ligne
-Le configurateur est un seul fichier HTML, sans dépendance : il fonctionne sans Internet.
+Le configurateur fonctionne sans Internet : pratique en régie, en tournée ou sur un poste isolé du réseau.
 
+**Récupérer la version hors ligne**
 1. Télécharger le fichier : lien **⬇ Version hors ligne** en haut de la page, ou `configurateur-nanokontrol2.html` dans la [dernière version publiée](https://github.com/100ders/eos-chataigne-controllers/releases/latest).
-2. L'ouvrir d'un double-clic (Chrome, Edge, Firefox ou Safari).
+2. Le copier où l'on veut (bureau, clé USB, dossier du spectacle).
+3. L'ouvrir d'un double-clic : il s'ouvre dans le navigateur (Chrome, Edge, Firefox ou Safari), sans rien installer.
 
-- Tout marche, export du `.zip` compris ; seuls les liens d'aide (mode d'emploi, dictionnaire OSC) demandent Internet.
-- Le profil de la version hors ligne est gardé à part de celui du site, et lié à l'emplacement du fichier : après un déplacement, rouvrir son `.json` (**Réglages → Profil → Ouvrir…**).
-- La version locale ne se met pas à jour seule : le numéro de version est affiché en bas de page.
+**Comment ça marche**
+- **Un seul fichier, tout compris** : la page, son apparence, son code et le modèle de projet Chataigne sont dans le même fichier HTML (environ 170 Ko). Il ne charge rien depuis Internet : ni police, ni bibliothèque, ni script externe. Les polices sont celles déjà installées sur l'ordinateur.
+- **Le `.zip` est fabriqué sur place** : au clic sur **Télécharger**, le navigateur assemble lui-même le projet Chataigne, le script des potentiomètres, le `.json` du profil et le mode d'emploi. Rien n'est envoyé à un serveur, en ligne comme hors ligne.
+- **Le profil est gardé dans le navigateur** (stockage local), pas dans le fichier HTML. Conséquences :
+  - le profil du site et celui de la version hors ligne sont **séparés** ;
+  - selon le navigateur, déplacer ou renommer le fichier peut faire repartir d'un profil vide ;
+  - certains navigateurs (Safari notamment) peuvent ne pas garder le profil d'un fichier ouvert en local.
+
+  La parade est la même dans tous les cas : **Réglages → Profil → Enregistrer (.json)**, puis **Ouvrir…** pour le retrouver. Le `.json` est aussi inclus dans chaque `.zip`.
+- **Ce qui demande Internet** : seulement les liens vers l'extérieur (mode d'emploi et dictionnaire OSC d'Eos sur le web, page GitHub, « Offrir un café »). Le lien **⬇ Version hors ligne** est masqué dans la copie locale, puisqu'on l'a déjà.
+- **Chataigne et Eos n'ont pas besoin d'Internet non plus** : ils communiquent en OSC sur le réseau local (ou sur le même ordinateur).
+
+**Mises à jour**
+- La copie locale **ne se met pas à jour toute seule**. Le numéro de version est affiché en bas de page : le comparer à celui du site ou de la [dernière version publiée](https://github.com/100ders/eos-chataigne-controllers/releases/latest), et retélécharger le fichier si besoin.
+- Avant de remplacer le fichier, enregistrer son profil en `.json` par précaution.
+
+**Ce que ce n'est pas** : ce n'est pas une application installée et le site ne se met pas en cache tout seul. Ouvrir l'adresse du site sans réseau ne marche pas : il faut avoir téléchargé le fichier avant.
 
 ## Pages de faders
 ⚠️ Les fonctions **PAGE FADERS + / −** envoient deux messages : l'un change la page des faders du nano (`/eos/fader/1/page/±1`), l'autre la page affichée dans Eos (`/eos/key/page_up` / `page_down`).
