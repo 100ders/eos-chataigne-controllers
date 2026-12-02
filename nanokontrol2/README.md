@@ -27,7 +27,7 @@ Transforme un **Korg nanoKONTROL2** en **fader wing** (contrôleur MIDI) pour **
    - [Modifier un bouton](#modifier-un-bouton)
    - [Modifier les faders](#modifier-les-faders)
 8. [Numéros CC du nanoKONTROL2](#numéros-cc-du-nanokontrol2)
-9. [Dépannage](#dépannage)
+9. [Dépannage](#dépannage) (et [remise à zéro du nano](#remise-à-zéro-du-nano))
 
 ---
 
@@ -265,3 +265,19 @@ Si un numéro ne correspond pas (nano reconfiguré avec Korg Kontrol Editor), ut
 | Potentiomètres 1–6 muets | Script non chargé (rond rouge, voir [Module MIDI](#module-midi)), ou aucun projecteur sélectionné |
 | Rien dans Eos | Suivre [Tester](#tester), puis [vérifier la réception dans Eos](../docs/eos-osc-setup.md#vérifier-que-ça-marche) |
 | Faders et affichage Eos décalés | Voir [Pages de faders](#pages-de-faders) |
+| Numéros CC différents de ceux du [tableau](#numéros-cc-du-nanokontrol2), canal autre que 1, ou nano déjà utilisé avec un autre logiciel | [Remettre le nano à zéro](#remise-à-zéro-du-nano) |
+
+### Remise à zéro du nano
+Remet le nanoKONTROL2 dans son état d'usine (numéros CC, canal MIDI 1, comportement des boutons). Utile pour un nano d'occasion, prêté, ou déjà réglé pour un autre logiciel.
+
+1. Débrancher le câble USB du nano.
+2. Maintenir enfoncés **TRACK ◀**, **TRACK ▶** et **CYCLE**.
+3. Tout en les maintenant, rebrancher le câble USB.
+4. Relâcher quand les boutons de transport clignotent (tous sauf CYCLE) : la remise à zéro est faite.
+5. Vérifier le mode : débrancher, maintenir **SET** + **CYCLE**, rebrancher (mode CC, celui qu'utilise Chataigne).
+6. Contrôler dans le Logger de Chataigne : le fader 1 envoie **CC 0** et **PLAY** envoie **CC 41**, sur le canal 1.
+
+> ⚠ La remise à zéro efface les réglages personnalisés enregistrés dans le nano avec KORG KONTROL Editor. Si vous en avez, sauvegardez-les d'abord depuis l'éditeur.
+>
+> Cette combinaison de touches vient de guides d'assistance tiers, pas du manuel Korg. Si elle ne fonctionne pas, utilisez KORG KONTROL Editor : *Global MIDI Channel* = 1, *Control Mode* = CC, puis **Communication → Write Scene Data**.
+

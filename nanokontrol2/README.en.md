@@ -29,7 +29,7 @@ The configurator is available in English and French (🌐 menu at the top right)
    - [Change a button](#change-a-button)
    - [Change the faders](#change-the-faders)
 8. [nanoKONTROL2 CC numbers](#nanokontrol2-cc-numbers)
-9. [Troubleshooting](#troubleshooting)
+9. [Troubleshooting](#troubleshooting) (and [resetting the nano](#resetting-the-nano))
 
 ---
 
@@ -267,3 +267,19 @@ If a number doesn't match (nano reconfigured with Korg Kontrol Editor), use **Le
 | Knobs 1–6 silent | Script not loaded (red dot, see [MIDI module](#midi-module)), or no fixture selected |
 | Nothing in Eos | Follow [Test](#test), then [check reception in Eos](../docs/eos-osc-setup.en.md#check-that-it-works) |
 | Faders and Eos display out of sync | See [Fader pages](#fader-pages) |
+| CC numbers differ from the [table](#nanokontrol2-cc-numbers), channel other than 1, or nano already used with other software | [Reset the nano](#resetting-the-nano) |
+
+### Resetting the nano
+Puts the nanoKONTROL2 back to its factory state (CC numbers, MIDI channel 1, button behaviour). Useful for a second-hand or borrowed nano, or one already set up for other software.
+
+1. Unplug the nano's USB cable.
+2. Hold down **TRACK ◀**, **TRACK ▶** and **CYCLE**.
+3. While holding them, plug the USB cable back in.
+4. Release when the transport buttons blink (all except CYCLE): the reset is done.
+5. Check the mode: unplug, hold **SET** + **CYCLE**, plug back in (CC mode, the one Chataigne uses).
+6. Check in the Chataigne Logger: fader 1 sends **CC 0** and **PLAY** sends **CC 41**, on channel 1.
+
+> ⚠ The reset erases custom settings stored in the nano with KORG KONTROL Editor. If you have any, back them up from the editor first.
+>
+> This button combination comes from third-party support guides, not from the Korg manual. If it doesn't work, use KORG KONTROL Editor: *Global MIDI Channel* = 1, *Control Mode* = CC, then **Communication → Write Scene Data**.
+
