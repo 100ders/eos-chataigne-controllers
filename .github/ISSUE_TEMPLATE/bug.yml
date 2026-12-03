@@ -1,0 +1,79 @@
+name: "🐞 Signaler un problème / Report a bug"
+description: "Quelque chose ne marche pas (configurateur, Chataigne, Eos, nano, ShuttleXpress). / Something doesn't work."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Avant d'écrire, un coup d'œil au [Dépannage](https://github.com/100ders/eos-chataigne-controllers/blob/main/nanokontrol2/README.md#dépannage) règle souvent le problème.
+        Thanks! The [Troubleshooting](https://github.com/100ders/eos-chataigne-controllers/blob/main/nanokontrol2/README.en.md#troubleshooting) section often solves it.
+
+  - type: dropdown
+    id: partie
+    attributes:
+      label: "Où est le problème ? / Where is the problem?"
+      options:
+        - "Configurateur web / Web configurator"
+        - "Configurateur hors ligne / Offline configurator"
+        - "Projet Chataigne nanoKONTROL2"
+        - "ShuttleXpress"
+        - "Documentation"
+        - "Autre / Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: probleme
+    attributes:
+      label: "Que se passe-t-il ? / What happens?"
+      description: "Ce que vous avez fait, ce que vous attendiez, ce qui s'est passé. / What you did, what you expected, what happened."
+      placeholder: "J'appuie sur PLAY du nano, rien ne se passe dans Eos…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logger
+    attributes:
+      label: "Logger de Chataigne / Chataigne Logger"
+      description: |
+        Si le problème touche le nano : ce que le Logger affiche quand vous utilisez le bouton ou le fader concerné (copier-coller ou capture).
+        If it involves the nano: what the Logger shows when you use the button or fader (paste or screenshot).
+      render: text
+
+  - type: input
+    id: os
+    attributes:
+      label: "Système / OS"
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04…"
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: "Versions : configurateur, Chataigne, Eos / Versions"
+      description: "La version du configurateur est affichée en bas de page. / The configurator version is shown at the bottom of the page."
+      placeholder: "Configurateur v1.4.1, Chataigne 1.9.24, ETCnomad 3.2.x"
+
+  - type: input
+    id: navigateur
+    attributes:
+      label: "Navigateur (si configurateur) / Browser (if configurator)"
+      placeholder: "Firefox 133, Chrome 131, Safari 18…"
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Mode du nanoKONTROL2 / nanoKONTROL2 mode"
+      description: "Voir la remise à zéro dans le Dépannage. / See the reset in Troubleshooting."
+      options:
+        - "Mode CC (SET + CYCLE) / CC mode"
+        - "Je ne sais pas / I don't know"
+        - "Autre mode (DAW, Mackie…) / Other mode"
+        - "Sans objet / Not relevant"
+
+  - type: textarea
+    id: plus
+    attributes:
+      label: "Autre chose ? / Anything else?"
+      description: "Fichier .json du profil, capture d'écran… / Profile .json file, screenshot…"

@@ -1,0 +1,37 @@
+name: "💡 Proposer une idée / Suggest an idea"
+description: "Une fonction Eos à ajouter à la bibliothèque, ou une amélioration. / An Eos function for the library, or an improvement."
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Type de proposition / Kind of suggestion"
+      options:
+        - "Fonction Eos pour la bibliothèque / Eos function for the library"
+        - "Amélioration du configurateur / Configurator improvement"
+        - "Autre contrôleur / Other controller"
+        - "Documentation"
+        - "Autre / Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idee
+    attributes:
+      label: "Votre idée / Your idea"
+      description: "Ce que vous voulez faire, et dans quelle situation (programmation, restitution, busking…). / What you want to do, and when."
+    validations:
+      required: true
+
+  - type: input
+    id: osc
+    attributes:
+      label: "Commande OSC Eos (si connue) / Eos OSC command (if known)"
+      description: "Voir le [dictionnaire OSC d'Eos](https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/22_Show_Control/08_OSC/OSC_Dictionary.htm)."
+      placeholder: "/eos/key/highlight  ou / or  /eos/cmd  Chan 1 Thru 10 Full#"
+
+  - type: textarea
+    id: teste
+    attributes:
+      label: "Déjà testé ? / Already tested?"
+      description: "Si vous l'avez essayé en fonction personnalisée, dites ce qui marche. / If you tried it as a custom function, tell what works."

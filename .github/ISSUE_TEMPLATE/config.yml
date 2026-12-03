@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "📖 Mode d'emploi du nanoKONTROL2 / User guide"
+    url: https://github.com/100ders/eos-chataigne-controllers/blob/main/nanokontrol2/README.md
+    about: "Installation, configurateur, dépannage, remise à zéro du nano. / Setup, configurator, troubleshooting."
+  - name: "⚙️ Régler l'OSC dans Eos / Eos OSC setup"
+    url: https://github.com/100ders/eos-chataigne-controllers/blob/main/docs/eos-osc-setup.md
+    about: "Paramétrage réseau et OSC d'Eos / ETCnomad. / Eos network and OSC settings."
+  - name: "🔒 Signaler une faille en privé / Report a vulnerability privately"
+    url: https://github.com/100ders/eos-chataigne-controllers/security/advisories/new
+    about: "Pour un problème de sécurité, n'ouvrez pas d'issue publique. / Don't open a public issue for security problems."
